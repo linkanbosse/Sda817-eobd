@@ -9,8 +9,8 @@ ECU-flash och inga tillverkarspecifika PSA-kommandon. Galletto 1260 är **inte**
 | Steg | Innehåll | Status |
 |------|----------|--------|
 | 1 | `:core` – Transport, ramar, checksumma, init (fast/slow), PID/DTC-avkodning, FakeTransport (simulerad ECU), enhetstester | **Klart (endast simulerat)** |
-| 2 | `:app` – UsbTransport (usb-serial-for-android, VID/PID, DTR/RTS, latency timer 1 ms), ObdService på egen tråd | Ej påbörjat |
-| 3 | Compose-UI: anslutningstest, PID-stöd, livedata, felkoder, VIN, rålogg-export, CSV-logg | Ej påbörjat |
+| 2 | `:app` – UsbTransport (usb-serial-for-android, VID/PID, DTR/RTS, latency timer 1 ms), ObdService på egen tråd | Skrivet, **ej kompilerat** |
+| 3 | Compose-UI: anslutningstest, PID-stöd, livedata, felkoder, VIN, rålogg-export, CSV-logg | Skrivet, **ej kompilerat** (UI i `MainActivity`) |
 
 Inget har testats mot en riktig bil eller riktig Galletto-kabel. Vid fel: skicka råloggen (TX/RX hex med tidsstämplar).
 
@@ -27,5 +27,6 @@ Inget har testats mot en riktig bil eller riktig Galletto-kabel. Vid fel: skicka
 
 ```
 gradle :core:test
+gradle :app:assembleDebug   # Android SDK 34 krävs; appen är ännu inte kompilerad
 ```
 (Kräver JDK 17. Gradle-wrapper ingår inte ännu.)
